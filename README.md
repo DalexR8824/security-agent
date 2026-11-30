@@ -5,7 +5,7 @@ Kit local para ayudar a un profesional de seguridad a ejecutar una revisión web
 ## Requisitos
 
 - Python 3.10 o posterior (sin dependencias Python externas)
-- En Kali, `zap-baseline.py` instalado con ZAP; si no está disponible, Docker instalado y en ejecución
+- En Kali, `zap-baseline.py` instalado con ZAP; si no está disponible, Docker Engine instalado y en ejecución
 - Autorización escrita del propietario del sistema
 
 ## Inicio rápido
@@ -38,6 +38,17 @@ El alcance permite únicamente el host indicado. No se siguen objetivos adiciona
 ## Uso desde Kali Linux
 
 Abre una terminal en el repositorio y ejecuta primero `python3 pentest.py doctor`. Si tu instalación de ZAP incluye `zap-baseline.py`, no hace falta Docker. Si solo tienes Docker instalado, el kit usa la imagen estable oficial. Si ambos están disponibles, prioriza el ZAP local.
+
+Si Kali encuentra un comando `docker` pero `doctor` indica que el Engine no está disponible, instala el paquete correcto y levanta el servicio:
+
+```bash
+sudo apt update
+sudo apt install -y docker.io
+sudo systemctl enable --now docker
+sudo docker info --format '{{.ServerVersion}}'
+```
+
+El ejecutor usa `sudo docker` cuando el Engine no es accesible directamente. No es necesario añadir tu usuario al grupo `docker` (ese grupo concede privilegios equivalentes a root).
 
 ## Uso con una IA de programación
 
